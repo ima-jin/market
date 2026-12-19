@@ -1,0 +1,18 @@
+{
+  "scripts/__tests__/fulfillment.test.ts": {
+    "constructions": 1,
+    "imports": 2
+  },
+  "scripts/__tests__/migrate-baseline.test.ts": {
+    "constructions": 2,
+    "imports": 1
+  },
+  "scripts/lib/migration-database.mjs": {
+    "constructions": 1,
+    "imports": 1
+  },
+  "src/db/index.ts": {
+    "constructions": 1,
+    "imports": 1
+  }
+}
