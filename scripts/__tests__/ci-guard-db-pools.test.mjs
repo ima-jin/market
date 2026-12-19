@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -46,4 +46,16 @@ test('recurses through source and scripts but skips generated dependencies', () 
 
 test('the real repo has no raw clients beyond its explicitly pending rollout baseline', () => {
   assert.deepEqual(scanPoolRepo(), []);
+});
+
+test('the guard and its tests are wired into package scripts and existing CI', () => {
+  const root = new URL('../../', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  assert.equal(manifest.scripts['check:db-pools'], 'node scripts/ci-guard-db-pools.mjs');
+  assert.equal(manifest.scripts['test:db-pools'], 'node --test scripts/__tests__/ci-guard-db-pools.test.mjs');
+  const fullCi = new URL('.github/workflows/ci.yml', root);
+  const workflow = existsSync(fullCi) ? fullCi : new URL('.github/workflows/deploy-contract.yml', root);
+  const source = readFileSync(workflow, 'utf8');
+  assert.match(source, /(?:node scripts\/ci-guard-db-pools\.mjs|npm run check:db-pools)/);
+  assert.match(source, /(?:node --test scripts\/__tests__\/ci-guard-db-pools\.test\.mjs|npm run test:db-pools)/);
 });
