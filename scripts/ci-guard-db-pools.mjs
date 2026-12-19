@@ -7,6 +7,28 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['node_modules', '.git', '.next', 'dist', 'coverage', '.turbo']);
 export const LEGACY = JSON.parse(readFileSync(new URL('./db-pool-baseline.json', import.meta.url), 'utf8'));
 
+const driver = node => node && ts.isStringLiteral(node) && ['postgres', 'pg'].includes(node.text);
+
+function addImportBindings(node, bindings) {
+  if (node.importClause?.name) bindings.add(node.importClause.name.text);
+  const named = node.importClause?.namedBindings;
+  if (!named || !ts.isNamedImports(named)) return;
+  for (const element of named.elements) {
+    if (!element.isTypeOnly) bindings.add(element.name.text);
+  }
+}
+
+function rawConstruction(expression, bindings) {
+  if (ts.isIdentifier(expression)) return bindings.has(expression.text);
+  return ts.isPropertyAccessExpression(expression) && ['Pool', 'Client'].includes(expression.name.text);
+}
+
+function dynamicDriverImport(node) {
+  if (!driver(node.arguments?.[0])) return false;
+  return node.expression.kind === ts.SyntaxKind.ImportKeyword
+    || (ts.isIdentifier(node.expression) && /[Rr]equire$/.test(node.expression.text));
+}
+
 // Fixed counts, never a directory exemption. Remove the runtime entries when
 // the normally released @ima-jin/db/server replaces them (imajin-ai#3598).
 export function poolUses(source, file) {
@@ -14,27 +36,14 @@ export function poolUses(source, file) {
   const bindings = new Set(['postgres', 'Pool', 'Client']);
   let constructions = 0;
   let imports = 0;
-  const driver = node => node && ts.isStringLiteral(node) && ['postgres', 'pg'].includes(node.text);
   function visit(node) {
     if (ts.isImportDeclaration(node) && driver(node.moduleSpecifier) && !node.importClause?.isTypeOnly) {
       imports += 1;
-      if (node.importClause?.name) bindings.add(node.importClause.name.text);
-      const named = node.importClause?.namedBindings;
-      if (named && ts.isNamedImports(named)) {
-        for (const element of named.elements) {
-          if (!element.isTypeOnly) bindings.add(element.name.text);
-        }
-      }
+      addImportBindings(node, bindings);
     }
     if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
-      if (ts.isIdentifier(node.expression) && bindings.has(node.expression.text)) constructions += 1;
-      if (ts.isPropertyAccessExpression(node.expression) && ['Pool', 'Client'].includes(node.expression.name.text)) {
-        constructions += 1;
-      }
-      if (driver(node.arguments?.[0]) && (
-        node.expression.kind === ts.SyntaxKind.ImportKeyword
-        || (ts.isIdentifier(node.expression) && /[Rr]equire$/.test(node.expression.text))
-      )) imports += 1;
+      constructions += Number(rawConstruction(node.expression, bindings));
+      imports += Number(dynamicDriverImport(node));
     }
     ts.forEachChild(node, visit);
   }
