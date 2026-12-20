@@ -29,8 +29,8 @@ function dynamicDriverImport(node) {
     || (ts.isIdentifier(node.expression) && /[Rr]equire$/.test(node.expression.text));
 }
 
-// Fixed counts, never a directory exemption. Remove the runtime entries when
-// the normally released @ima-jin/db/server replaces them (imajin-ai#3598).
+// Fixed counts for documented test/data-migration exceptions only, never a
+// runtime initializer or a directory exemption (imajin-ai#3598).
 export function poolUses(source, file) {
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const bindings = new Set(['postgres', 'Pool', 'Client']);
@@ -77,6 +77,6 @@ export function scanPoolRepo(root = ROOT, baseline = LEGACY) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const failures = scanPoolRepo();
   for (const failure of failures) console.error(failure);
-  console.log(failures.length ? 'FAIL: new raw database clients.' : 'PASS: no new raw database clients (legacy rollout baseline retained).');
+  console.log(failures.length ? 'FAIL: new raw database clients.' : 'PASS: application pools use @ima-jin/db/server; only documented test/migration exceptions remain.');
   process.exitCode = failures.length ? 1 : 0;
 }

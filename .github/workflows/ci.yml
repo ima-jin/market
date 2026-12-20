@@ -83,12 +83,14 @@ jobs:
             pnpm) pnpm install --frozen-lockfile ;;
             yarn) yarn install --frozen-lockfile ;;
             npm)  npm ci ;;
+            *) printf '%s\n' 'Unsupported package manager' >&2; exit 1 ;;
           esac
 
       - name: Shared pool raw-client guard
         run: |
           node scripts/ci-guard-db-pools.mjs
           node --test scripts/__tests__/ci-guard-db-pools.test.mjs
+          node --test scripts/__tests__/db-pool-policy.test.mjs
 
       - name: Test
         if: steps.detect.outputs.has_app == 'true'
@@ -118,6 +120,9 @@ jobs:
         env:
           CLAIM_BOOT_SMOKE: '1'
         run: pnpm vitest run scripts/__tests__/claim-boot.test.ts
+
+      - name: DB client bundle boundary
+        run: node scripts/check-db-client-bundle.mjs
 
       - name: Lint (optional)
         if: steps.detect.outputs.has_app == 'true'

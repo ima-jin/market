@@ -31,7 +31,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text-summary', 'lcov'],
       reportsDirectory: 'coverage',
-      include: ['app/**/*.ts', 'src/**/*.ts', 'middleware.ts', 'instrumentation.ts'],
+      include: ['app/**/*.ts', 'src/**/*.ts', 'middleware.ts', 'instrumentation.ts', 'scripts/ci-guard-db-pools.mjs', 'scripts/check-db-client-bundle.mjs'],
       exclude: [
         '**/__tests__/**',
         '**/*.test.ts',

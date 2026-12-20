@@ -44,7 +44,7 @@ test('recurses through source and scripts but skips generated dependencies', () 
   assert.equal(scanPoolRepo(fixture, {}).length, 2);
 });
 
-test('the real repo has no raw clients beyond its explicitly pending rollout baseline', () => {
+test('the real repo has only its documented test and migration raw-client exceptions', () => {
   assert.deepEqual(scanPoolRepo(), []);
 });
 
