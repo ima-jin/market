@@ -29,7 +29,7 @@
     "name": "APP_DB_SCHEMA",
     "status": "required",
     "phase": "runtime",
-    "summary": "The one Postgres schema this app owns. Fixed to `market` — the existing prod/dev schema; never change it (it would orphan migration state).",
+    "summary": "The one Postgres schema this app owns. Fixed to `market` \u2014 the existing prod/dev schema; never change it (it would orphan migration state).",
     "dev": "market",
     "prod": "market"
   },
@@ -101,7 +101,7 @@
     "name": "IMAJIN_APP_DID",
     "status": "required",
     "phase": "runtime",
-    "summary": "This app's own did:imajin:… from registration (docs/REGISTRATION.md). instrumentation.ts refuses to boot without it. Not a secret. Separate DID for dev and prod.",
+    "summary": "This app's own did:imajin:\u2026 from registration (docs/REGISTRATION.md). instrumentation.ts refuses to boot without it. Not a secret. Separate DID for dev and prod.",
     "dev": "did:imajin:<dev app DID>",
     "prod": "did:imajin:<prod app DID>"
   },
@@ -165,7 +165,7 @@
     "name": "IMAJIN_APP_PRIVATE_KEY",
     "status": "forbidden",
     "phase": "runtime",
-    "summary": "Removed. The app throws at boot if this is set — the signing key comes from loadAppSigningKey(), never from env.",
+    "summary": "Removed. The app throws at boot if this is set \u2014 the signing key comes from loadAppSigningKey(), never from env.",
     "dev": "(never set)",
     "prod": "(never set)",
     "secret": true
@@ -206,7 +206,7 @@
     "name": "ENABLE_REQUEST_LOG",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md — stdout only).",
+    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md \u2014 stdout only).",
     "dev": "(unset)",
     "prod": "(unset)"
   },
@@ -353,7 +353,7 @@
     "name": "NEXT_PUBLIC_IMAJIN_APP_ID",
     "status": "template-unused",
     "phase": "build",
-    "summary": "Listed in the app template (registry `app_…` id); no code in this repo reads it. Safe to omit.",
+    "summary": "Listed in the app template (registry `app_\u2026` id); no code in this repo reads it. Safe to omit.",
     "dev": "(optional)",
     "prod": "(optional)"
   },
@@ -372,5 +372,13 @@
     "summary": "Reserved for a CI boot check; unused today. Not used in deployment.",
     "dev": "(unset)",
     "prod": "(unset)"
+  },
+  {
+    "name": "DB_POOL_MAX",
+    "status": "optional",
+    "phase": "runtime",
+    "summary": "Published shared DB policy: DB_POOL_MAX defaults to 1; this app rejects any allocation other than 1 before opening a runtime client.",
+    "dev": "1",
+    "prod": "1"
   }
 ]

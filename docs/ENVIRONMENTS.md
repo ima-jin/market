@@ -87,6 +87,7 @@ a normal deploy handles it. Variables marked *runtime* are read when the process
 | `NEXT_PUBLIC_BUILD_HASH` | build | (unset) | (unset) | @ima-jin/ui footer build stamp: commit hash (default `local`). Cosmetic; may be set at build time. |
 | `NEXT_PUBLIC_COMMIT_COUNT` | build | (unset) | (unset) | @ima-jin/ui footer build stamp: commit count (default empty). Cosmetic; may be set at build time. |
 | `VERIFY_BOOT_PORT` | script | (unset) | (unset) | Reserved for a CI boot check; unused today. Not used in deployment. |
+| `DB_POOL_MAX` | runtime | `1` | `1` | Published shared DB policy: DB_POOL_MAX defaults to 1; this app rejects any allocation other than 1 before opening a runtime client. |
 
 ## Forbidden
 

@@ -43,9 +43,9 @@ function envNamesIn(source: string): string[] {
 describe('env contract coverage', () => {
   const manifest = new Set(ENV_VAR_NAMES);
 
-  it('pins the public auth SDK and service-token-capable auth-client exactly', () => {
+  it('uses DB-compatible auth while retaining the service-token-capable vault-client pin', () => {
     const pkg = JSON.parse(read('package.json')) as { dependencies: Record<string, string> };
-    expect(pkg.dependencies['@ima-jin/auth']).toBe('0.8.18');
+    expect(pkg.dependencies['@ima-jin/auth']).toBe('^0.9.6');
     expect(pkg.dependencies['@ima-jin/auth-client']).toBe('0.8.24');
   });
 

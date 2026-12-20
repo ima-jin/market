@@ -265,3 +265,12 @@ Every Imajin app before the external integrators was first-party (same repo, sam
 built from this template are the **external-integrator** test: if this app can do everything it needs through app-auth
 and the public API alone, the federated-app boundary is real.
 
+## Shared database pool
+Runtime DB adapters consume the published `@ima-jin/db/server` implementation (`^0.9.6`).
+`DB_POOL_MAX` defaults to **1**; any other allocation is rejected before runtime client creation.
+The package provides the global HMR-safe singleton, 20s idle/10s connect timeouts,
+10s acquisition/40s query deadlines, 30s statement and 60s idle-transaction limits.
+Existing credential boot gates and URL sources are unchanged; vault-backed initializers
+pass the in-memory URL explicitly and never substitute an environment credential.
+Browser code may import only the browser-safe `@ima-jin/db/client` policy/types entry.
+The raw-client guard permits only fixed, reasoned test/schema/data-migration exceptions.
