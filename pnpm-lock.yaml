@@ -9,20 +9,23 @@ importers:
   .:
     dependencies:
       '@ima-jin/auth':
-        specifier: 0.8.18
-        version: 0.8.18(drizzle-orm@0.45.3(postgres@3.4.9))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        specifier: ^0.9.6
+        version: 0.9.6(@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(drizzle-orm@0.45.3(postgres@3.4.9))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@ima-jin/auth-client':
         specifier: 0.8.24
         version: 0.8.24(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@ima-jin/config':
         specifier: ^0.8.13
         version: 0.8.13(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@ima-jin/db':
+        specifier: ^0.9.6
+        version: 0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@ima-jin/fair':
         specifier: ^0.8.0
         version: 0.8.0(react@18.3.1)
       '@ima-jin/logger':
-        specifier: ^0.8.13
-        version: 0.8.13(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        specifier: ^0.9.6
+        version: 0.9.6(@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@ima-jin/ui':
         specifier: ^0.8.0
         version: 0.8.0(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(yjs@13.6.33)
@@ -913,8 +916,8 @@ packages:
     peerDependencies:
       next: '>=15.5.24'
 
-  '@ima-jin/auth@0.8.18':
-    resolution: {integrity: sha512-JCVWQ7MEIK7eI22qFVBEt6wTcesRX4lKscwnH9EZNMoQK2ejCGph3FK2k6ZBsA0BLf6hNMxixLbTM1KDDDjk7A==}
+  '@ima-jin/auth@0.9.6':
+    resolution: {integrity: sha512-lRv+CXOQkcK7xuBFWWt+u3qFblAI1P8NsKVF2/vMGZKnCrzk65FqZOjWmEciFZ158VG0yUj/X9QgOisyfT/VRA==}
     peerDependencies:
       drizzle-orm: ^0.45.1
       next: '>=15.5.24'
@@ -930,29 +933,25 @@ packages:
     peerDependencies:
       next: '>=15.5.24'
 
-  '@ima-jin/config@0.8.18':
-    resolution: {integrity: sha512-F8uVJfOESQ3yCCShPs1UUCW5frc5wUFSieT3nigskDo6WIbqBp8k69clGtRNyTIZ5bfQXzLBGRvNrXsFWJZxiw==}
+  '@ima-jin/config@0.9.6':
+    resolution: {integrity: sha512-6wZh/CHD+8JMLSgZLOU15tVYfJHsNdlbBVaTRsa27lzQFmqPjluqzrAiAxVFnQUbqbiPphxVSKvg4hLo/fkpzg==}
     peerDependencies:
       next: '>=15.5.24'
+
+  '@ima-jin/db@0.9.6':
+    resolution: {integrity: sha512-gZPkKkpSjZRvug2ENgnybfJPrhpc6ATFltvZTIaFZgwitgVjblosTEsOCQir7S+M0dfdcsP6sJgZbsPDd1gP/w==}
+    peerDependencies:
+      next: ^14.2.35 || >=15.5.24
 
   '@ima-jin/fair@0.8.0':
     resolution: {integrity: sha512-zetud/DJ7/kerPToiorMht2i/2Lmz0iV4YeOQg5aQ2KuSl70mHEl7iYXYh8/EHZjuwzEDlQS2yRSI9cZCbGfHA==}
     peerDependencies:
       react: ^18.2.0
 
-  '@ima-jin/logger@0.8.13':
-    resolution: {integrity: sha512-Lj1tclDfemGUYiw+RU6RTeMrXC82gaIR3c2dLjSga7fLxtwg+auRkWxMOuFIjBjh+jOmA+ohrKxHyulp12beZg==}
+  '@ima-jin/logger@0.9.6':
+    resolution: {integrity: sha512-2ywhxSJAmnrar52VXU/K2Nj1vfgeCofS/Nl5/7haqFkdQ6KW8pxDMGHdgKXk7AcxecC6tbZjk1ZbNBORVlpJkg==}
     peerDependencies:
-      '@ima-jin/db': ^0.8.13
-      next: '>=15.5.24'
-    peerDependenciesMeta:
-      '@ima-jin/db':
-        optional: true
-
-  '@ima-jin/logger@0.8.18':
-    resolution: {integrity: sha512-P0MTJ+WrZrtl97DU+kCz8dre1JLsimxxRNmw7CKyeC4vTbad+uDW7OcQJvRYM8Vb47VufR5RXjYDJL5OSYZ95g==}
-    peerDependencies:
-      '@ima-jin/db': ^0.8.18
+      '@ima-jin/db': ^0.9.6
       next: '>=15.5.24'
     peerDependenciesMeta:
       '@ima-jin/db':
@@ -5173,10 +5172,10 @@ snapshots:
       jose: 5.10.0
       next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  '@ima-jin/auth@0.8.18(drizzle-orm@0.45.3(postgres@3.4.9))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+  '@ima-jin/auth@0.9.6(@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(drizzle-orm@0.45.3(postgres@3.4.9))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
-      '@ima-jin/config': 0.8.18(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
-      '@ima-jin/logger': 0.8.18(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@ima-jin/config': 0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+      '@ima-jin/logger': 0.9.6(@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@noble/curves': 1.9.7
       '@noble/ed25519': 2.3.0
       '@noble/hashes': 1.8.0
@@ -5195,9 +5194,45 @@ snapshots:
     dependencies:
       next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  '@ima-jin/config@0.8.18(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+  '@ima-jin/config@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
       next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+
+  '@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      drizzle-orm: 0.45.3(postgres@3.4.9)
+      next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      postgres: 3.4.9
+    transitivePeerDependencies:
+      - '@aws-sdk/client-rds-data'
+      - '@cloudflare/workers-types'
+      - '@electric-sql/pglite'
+      - '@libsql/client'
+      - '@libsql/client-wasm'
+      - '@neondatabase/serverless'
+      - '@netlify/db'
+      - '@op-engineering/op-sqlite'
+      - '@opentelemetry/api'
+      - '@planetscale/database'
+      - '@prisma/client'
+      - '@tidbcloud/serverless'
+      - '@types/better-sqlite3'
+      - '@types/pg'
+      - '@types/sql.js'
+      - '@upstash/redis'
+      - '@vercel/postgres'
+      - '@xata.io/client'
+      - better-sqlite3
+      - bun-types
+      - expo-sqlite
+      - gel
+      - knex
+      - kysely
+      - mysql2
+      - pg
+      - prisma
+      - sql.js
+      - sqlite3
 
   '@ima-jin/fair@0.8.0(react@18.3.1)':
     dependencies:
@@ -5206,17 +5241,13 @@ snapshots:
       jose: 6.2.12
       react: 18.3.1
 
-  '@ima-jin/logger@0.8.13(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+  '@ima-jin/logger@0.9.6(@ima-jin/db@0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)))(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
       nanoid: 5.1.16
       next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       pino: 9.14.0
-
-  '@ima-jin/logger@0.8.18(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
-    dependencies:
-      nanoid: 5.1.16
-      next: 15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      pino: 9.14.0
+    optionalDependencies:
+      '@ima-jin/db': 0.9.6(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
 
   '@ima-jin/ui@0.8.0(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(next@15.5.26(@types/node@20.19.43)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(yjs@13.6.33)':
     dependencies:

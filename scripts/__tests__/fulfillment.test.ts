@@ -30,6 +30,10 @@ import { checkouts, db, listings } from '@/db';
 import { claimPaidCheckout, FulfillmentRejected, type PaidNotification } from '@/lib/fulfillment';
 import { recordPendingCheckout, saveSettlementSnapshot } from '@/lib/pending-checkout';
 
+// This suite's mocked Drizzle handle deliberately exposes its disposable raw
+// client; production uses the shared package's narrower database interface.
+const testDb = db as typeof db & { $client: postgres.Sql };
+
 const migrationsFolder = fileURLToPath(new URL('../../migrations', import.meta.url));
 const ownership = {
   transactionId: 'tx_1', sellerDid: 'did:imajin:seller', buyerDid: 'did:imajin:buyer',
@@ -51,14 +55,14 @@ describe.skipIf(!config.url)('fulfillment binding against real Postgres (#30)', 
   });
 
   afterAll(async () => {
-    await db.$client.end({ timeout: 5 });
+    await testDb.$client.end({ timeout: 5 });
     await admin.unsafe(`DROP DATABASE ${config.database} WITH (FORCE)`);
     await admin.end({ timeout: 5 });
   });
 
   beforeEach(async () => {
     // Only this suite's throwaway database is reset.
-    await db.$client`TRUNCATE market.checkouts, market.listings CASCADE`;
+    await testDb.$client`TRUNCATE market.checkouts, market.listings CASCADE`;
     await db.insert(listings).values({
       id: 'lst_1', sellerDid: ownership.sellerDid, title: 'Chair', price: 5000,
       currency: 'CAD', quantity: 10, status: 'active',
@@ -139,7 +143,7 @@ describe.skipIf(!config.url)('fulfillment binding against real Postgres (#30)', 
   });
 
   it('rolls the payment claim back when inventory fails, allowing a safe retry', async () => {
-    await db.$client`ALTER TABLE market.listings ADD CONSTRAINT test_stock_failure CHECK (quantity = 10)`;
+    await testDb.$client`ALTER TABLE market.listings ADD CONSTRAINT test_stock_failure CHECK (quantity = 10)`;
     try {
       await expect(claimPaidCheckout(notification)).rejects.toThrow();
       const [checkout] = await db.select().from(checkouts);
@@ -147,7 +151,7 @@ describe.skipIf(!config.url)('fulfillment binding against real Postgres (#30)', 
       expect(checkout.paymentId).toBeNull();
       expect(await stock()).toBe(10);
     } finally {
-      await db.$client`ALTER TABLE market.listings DROP CONSTRAINT test_stock_failure`;
+      await testDb.$client`ALTER TABLE market.listings DROP CONSTRAINT test_stock_failure`;
     }
     expect(await claimPaidCheckout(notification)).not.toBeNull();
     expect(await stock()).toBe(8);
@@ -192,8 +196,8 @@ describe.skipIf(!config.url)('fulfillment binding against real Postgres (#30)', 
   it('runs the guarded checkout DDL repeatedly without losing checkout data or deduplication', async () => {
     await claimPaidCheckout(notification);
     const migration = readFileSync(`${migrationsFolder}/0001_checkout_ownership.sql`, 'utf8');
-    await db.$client.unsafe(migration);
-    await db.$client.unsafe(migration);
+    await testDb.$client.unsafe(migration);
+    await testDb.$client.unsafe(migration);
     await migrate(db, { migrationsFolder, migrationsSchema: 'market' });
     expect(await claimPaidCheckout(notification)).toBeNull();
     expect(await stock()).toBe(8);

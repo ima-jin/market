@@ -1,0 +1,17 @@
+{
+  "scripts/__tests__/fulfillment.test.ts": {
+    "constructions": 1,
+    "imports": 2,
+    "reason": "Disposable-Postgres fulfillment/row-lock and migration-idempotency integration test; its eight-slot test pool never targets an application database."
+  },
+  "scripts/__tests__/migrate-baseline.test.ts": {
+    "constructions": 2,
+    "imports": 1,
+    "reason": "Disposable-database migration integration test; never an application process pool."
+  },
+  "scripts/lib/migration-database.mjs": {
+    "constructions": 1,
+    "imports": 1,
+    "reason": "One-shot schema/baseline migration client, closed by the migration runner; not a request-serving pool."
+  }
+}

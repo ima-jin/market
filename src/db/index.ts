@@ -1,16 +1,17 @@
-import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { createDb } from '@ima-jin/db/server';
+import type { PostgresJsDatabase } from '@ima-jin/db/client';
 import * as schema from './schema';
 import { getServerConfig } from '../lib/self-secrets';
 
-type Database = ReturnType<typeof drizzle<typeof schema>>;
+type Database = PostgresJsDatabase<typeof schema>;
 const DATABASE_KEY = Symbol.for('imajin.market.database');
 const store = globalThis as { [DATABASE_KEY]?: Database };
 
 /** Only the delayed server initializer may construct the client. Never read env. */
 export function initializeDatabase(): void {
   const { DATABASE_URL } = getServerConfig();
-  store[DATABASE_KEY] ??= drizzle(postgres(DATABASE_URL, { max: 1 }), { schema });
+  const database = createDb(schema, { url: DATABASE_URL, allocation: 1 });
+  store[DATABASE_KEY] ??= database;
 }
 
 function getDatabase(): Database {
